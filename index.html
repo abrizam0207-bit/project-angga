@@ -1,0 +1,3472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATHLEO - Futuristic Smart Sports Training</title>
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Colors */
+            --primary: #00E676;
+            --primary-glow: 0 0 20px rgba(0, 230, 118, 0.5);
+            --primary-dark: #00C853;
+            
+            /* Background */
+            --bg-deep: #0A0F1E;
+            --bg-card: rgba(18, 25, 40, 0.8);
+            --bg-card-solid: #121928;
+            --bg-gradient: linear-gradient(135deg, #0A0F1E 0%, #1A2538 100%);
+            
+            /* Text */
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-tertiary: rgba(255, 255, 255, 0.5);
+            --text-accent: #00E676;
+            
+            /* Sport Accents */
+            --futsal-accent: #2979FF;
+            --fitness-accent: #FF3D00;
+            --running-accent: #FFB300;
+            
+            /* Glassmorphism */
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+            --glass-blur: blur(12px);
+            
+            /* Shadows */
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 30px rgba(0, 230, 118, 0.3);
+            
+            /* Typography */
+            --heading-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --body-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            
+            /* Spacing */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-2xl: 64px;
+            
+            /* Container */
+            --container-max: 1440px;
+        }
+
+        body {
+            font-family: var(--body-font);
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Light Mode */
+        body.light-mode {
+            --bg-deep: #F5F9FF;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-card-solid: #FFFFFF;
+            --text-primary: #0A0F1E;
+            --text-secondary: rgba(10, 15, 30, 0.7);
+            --text-tertiary: rgba(10, 15, 30, 0.5);
+            --glass-border: 1px solid rgba(0, 0, 0, 0.1);
+            --bg-gradient: linear-gradient(135deg, #F5F9FF 0%, #E8F0FE 100%);
+        }
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--heading-font);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, #69F0AE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn--primary {
+            background: var(--primary);
+            color: var(--bg-deep);
+        }
+
+        .btn--primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn--outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn--outline:hover {
+            background: var(--primary);
+            color: var(--bg-deep);
+            transform: translateY(-2px);
+        }
+
+        .btn--glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .btn--xl {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+
+        .btn--small {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+        }
+
+        .btn--ghost {
+            background: transparent;
+            color: var(--text-primary);
+        }
+
+        .btn--ghost:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover .btn-icon {
+            transform: translateX(4px);
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.5s;
+        }
+
+        .ripple:active:after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+
+        /* ========== GLASSMORPHISM ========== */
+        .glass {
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: var(--glass-border);
+        }
+
+        .navbar__container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar__logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            animation: rotateSlow 10s linear infinite;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navbar__menu {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active:after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            animation: slideIn 0.3s ease;
+        }
+
+        .navbar__actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 50px;
+            padding: 8px;
+            cursor: pointer;
+            display: flex;
+            gap: 4px;
+            font-size: 1.2rem;
+        }
+
+        .light-icon, .dark-icon {
+            padding: 4px 8px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .dark-icon,
+        body:not(.light-mode) .light-icon {
+            background: var(--primary);
+            color: var(--bg-deep);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            width: 30px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero__video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero__video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 15, 30, 0.95) 0%, rgba(10, 15, 30, 0.7) 100%);
+        }
+
+        body.light-mode .hero__overlay {
+            background: linear-gradient(135deg, rgba(245, 249, 255, 0.95) 0%, rgba(232, 240, 254, 0.9) 100%);
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding-top: 80px;
+        }
+
+        .hero__text-wrapper {
+            max-width: 700px;
+        }
+
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-card);
+            backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            margin-bottom: 24px;
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .hero__title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero__title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero__subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .hero__cta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .play-icon {
+            font-size: 1.2rem;
+            animation: bounce 2s infinite;
+        }
+
+        /* Daily Card */
+        .hero__daily-card {
+            max-width: 400px;
+            padding: 24px;
+            margin-bottom: 32px;
+            transition: transform 0.3s ease;
+        }
+
+        .hero__daily-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .daily-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 0.875rem;
+        }
+
+        .daily-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .daily-date {
+            color: var(--text-tertiary);
+        }
+
+        .daily-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .sport-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .sport-icon.futsal {
+            background: var(--futsal-accent);
+            box-shadow: 0 0 20px rgba(41, 121, 255, 0.3);
+        }
+
+        .daily-exercise h4 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .daily-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .meta-icon {
+            margin-right: 4px;
+        }
+
+        /* Stats Panel */
+        .hero__stats-panel {
+            display: inline-flex;
+            align-items: center;
+            gap: 32px;
+            padding: 16px 32px;
+            margin-bottom: 32px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 30px;
+            background: var(--glass-border);
+        }
+
+        /* Quote */
+        .hero__quote {
+            max-width: 500px;
+            padding: 20px 24px;
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .quote-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            font-size: 0.875rem;
+            color: var(--primary);
+            display: block;
+            text-align: right;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .scroll-text {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        .scroll-line {
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+
+        /* ========== CATEGORY SECTION ========== */
+        .category-section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .category-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 400px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .category-card__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .category-card:hover .category-card__image {
+            transform: scale(1.1);
+        }
+
+        .category-card__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px;
+        }
+
+        .category-card__title {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease 0.1s;
+        }
+
+        .category-card:hover .category-card__title {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .category-card__desc {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease 0.2s;
+        }
+
+        .category-card:hover .category-card__desc {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .category-card__btn {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease 0.3s;
+            align-self: flex-start;
+        }
+
+        .category-card:hover .category-card__btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .category-tooltip {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: var(--bg-deep);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ========== TAB SYSTEM ========== */
+        .tab-container {
+            margin: 40px 0;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 16px;
+        }
+
+        .tab-button {
+            padding: 12px 28px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border-radius: 50px;
+        }
+
+        .tab-button:hover {
+            color: var(--primary);
+            background: rgba(0, 230, 118, 0.1);
+        }
+
+        .tab-button.active {
+            color: var(--primary);
+            background: rgba(0, 230, 118, 0.15);
+            box-shadow: 0 4px 12px rgba(0, 230, 118, 0.2);
+        }
+
+        .tab-button.active:after {
+            content: '';
+            position: absolute;
+            bottom: -17px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+            animation: slideIn 0.3s ease;
+        }
+
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Sport-specific tab colors */
+        .tab-button.futsal.active {
+            color: var(--futsal-accent);
+            background: rgba(41, 121, 255, 0.15);
+        }
+        .tab-button.futsal.active:after {
+            background: var(--futsal-accent);
+        }
+
+        .tab-button.fitness.active {
+            color: var(--fitness-accent);
+            background: rgba(255, 61, 0, 0.15);
+        }
+        .tab-button.fitness.active:after {
+            background: var(--fitness-accent);
+        }
+
+        .tab-button.running.active {
+            color: var(--running-accent);
+            background: rgba(255, 179, 0, 0.15);
+        }
+        .tab-button.running.active:after {
+            background: var(--running-accent);
+        }
+
+        /* ========== TUTORIAL GRID ========== */
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 32px 0;
+        }
+
+        .tutorial-card {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+            border-color: var(--primary);
+        }
+
+        .tutorial-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .tutorial-card.futsal .tutorial-icon {
+            background: var(--futsal-accent);
+        }
+
+        .tutorial-card.fitness .tutorial-icon {
+            background: var(--fitness-accent);
+        }
+
+        .tutorial-card.running .tutorial-icon {
+            background: var(--running-accent);
+        }
+
+        .tutorial-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .tutorial-desc {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+
+        .tutorial-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-tertiary);
+            font-size: 0.75rem;
+        }
+
+        /* ========== PROGRAM CARDS ========== */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .program-card {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 24px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .program-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .program-badge.beginner {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .program-badge.intermediate {
+            background: #FF9800;
+            color: white;
+        }
+
+        .program-badge.advanced {
+            background: #F44336;
+            color: white;
+        }
+
+        .program-title {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .program-stats {
+            display: flex;
+            gap: 16px;
+            margin: 20px 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, #69F0AE 100%);
+            width: 0%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* ========== VIDEO SECTION ========== */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .video-card {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.1);
+        }
+
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover .video-play {
+            opacity: 1;
+        }
+
+        .video-info {
+            padding: 16px;
+        }
+
+        .video-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ========== STRATEGY SECTION ========== */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .strategy-card {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .strategy-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .strategy-diagram {
+            width: 100%;
+            height: 150px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            margin: 16px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ========== ARTICLE CARDS ========== */
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .article-card {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .article-image {
+            height: 160px;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover .article-image img {
+            transform: scale(1.1);
+        }
+
+        .article-content {
+            padding: 20px;
+        }
+
+        .article-category {
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .article-title {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .article-excerpt {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+
+        /* ========== CHECKLIST ========== */
+        .checklist-container {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-top: 32px;
+        }
+
+        .checklist-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .checklist-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, #69F0AE 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 3px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: var(--glass-border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item:hover {
+            padding-left: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+
+        .checklist-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item.completed .checklist-checkbox {
+            background: var(--primary);
+            color: var(--bg-deep);
+        }
+
+        .checklist-item.completed .checklist-text {
+            text-decoration: line-through;
+            color: var(--text-tertiary);
+        }
+
+        /* ========== TIMER ========== */
+        .timer-container {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        /* ========== CALCULATOR ========== */
+        .calculator-container {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .calculator-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin: 16px 0;
+        }
+
+        .calculator-result {
+            font-size: 2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* ========== GRAPH ========== */
+        .graph-container {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+
+        .graph-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 16px;
+            height: 200px;
+            margin: 24px 0;
+        }
+
+        .graph-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--primary), #69F0AE);
+            border-radius: 8px 8px 0 0;
+            transition: height 0.5s ease;
+            position: relative;
+            min-width: 40px;
+        }
+
+        .graph-bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .graph-bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--primary);
+        }
+
+        /* ========== LEADERBOARD ========== */
+        .leaderboard-container {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            border-bottom: var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            transform: translateX(8px);
+        }
+
+        .leaderboard-rank {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .leaderboard-rank.gold {
+            background: #FFD700;
+            color: #000;
+        }
+
+        .leaderboard-rank.silver {
+            background: #C0C0C0;
+            color: #000;
+        }
+
+        .leaderboard-rank.bronze {
+            background: #CD7F32;
+            color: #000;
+        }
+
+        .leaderboard-info {
+            flex: 1;
+        }
+
+        .leaderboard-name {
+            font-weight: 600;
+        }
+
+        .leaderboard-points {
+            font-size: 0.75rem;
+            color: var(--primary);
+        }
+
+        /* ========== ACHIEVEMENTS ========== */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        .achievement-card {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            animation: bounce 2s infinite;
+        }
+
+        .achievement-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .achievement-desc {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+
+        .achievement-card.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        /* ========== MODAL ========== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--bg-card-solid);
+            border: var(--glass-border);
+            border-radius: 32px;
+            padding: 32px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-video {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        /* ========== SEARCH ========== */
+        .search-container {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 48px;
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+
+        /* ========== ACCORDION ========== */
+        .accordion-item {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .accordion-header.active {
+            background: var(--primary);
+            color: var(--bg-deep);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            padding: 0 24px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-content.show {
+            max-height: 500px;
+            padding: 20px 24px;
+        }
+
+        /* ========== DAILY CHALLENGE ========== */
+        .challenge-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #69F0AE 100%);
+            border-radius: 24px;
+            padding: 32px;
+            color: var(--bg-deep);
+            margin: 32px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        .challenge-title {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .challenge-desc {
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .challenge-meta {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--bg-card-solid);
+            border-top: var(--glass-border);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-desc {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--bg-deep);
+            transform: translateY(-4px);
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: var(--glass-border);
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 230, 118, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(0, 230, 118, 0.6); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes scrollLine {
+            0% { height: 0; opacity: 0; }
+            50% { height: 60px; opacity: 1; }
+            100% { height: 0; opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar__menu {
+                display: none;
+            }
+
+            .navbar__actions {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero__stats-panel {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .stat-divider {
+                width: 100%;
+                height: 1px;
+            }
+
+            .hero__cta {
+                flex-direction: column;
+            }
+
+            .btn--xl {
+                width: 100%;
+            }
+
+            .timer-display {
+                font-size: 2.5rem;
+            }
+
+            .graph-bars {
+                gap: 8px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .tab-buttons {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero__title {
+                font-size: 2rem;
+            }
+
+            .hero__subtitle {
+                font-size: 1rem;
+            }
+
+            .category-card {
+                height: 300px;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                padding: 8px 16px;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar__container container">
+            <div class="navbar__logo">
+                <svg class="logo-icon" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="18" stroke="var(--primary)" stroke-width="2" fill="none"/>
+                    <path d="M12 20 L18 26 L28 14" stroke="var(--primary)" stroke-width="3" fill="none"/>
+                </svg>
+                <span class="logo-text">TRINOVA</span>
+            </div>
+            
+            <div class="navbar__menu">
+                <a href="#home" class="nav-link active">Beranda</a>
+                <a href="#futsal" class="nav-link">Futsal</a>
+                <a href="#fitness" class="nav-link">Fitness</a>
+                <a href="#running" class="nav-link">Running</a>
+                <a href="#program" class="nav-link">Program</a>
+            </div>
+            
+            <div class="navbar__actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="light-icon">☀️</span>
+                    <span class="dark-icon">🌙</span>
+                </button>
+                <button class="btn btn--ghost">Masuk</button>
+                <button class="btn btn--primary btn--glow">Daftar</button>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero__video-container">
+            <video autoplay muted loop playsinline class="hero__video">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-athletes-training-in-a-gym-43990-large.mp4" type="video/mp4">
+            </video>
+            <div class="hero__overlay"></div>
+        </div>
+        
+        <div class="hero__content container">
+            <div class="hero__text-wrapper">
+                <span class="hero__badge" data-animate="fade-up">
+                    <span class="badge-dot pulse"></span>
+                    SMART TRAINING PLATFORM
+                </span>
+                
+                <h1 class="hero__title" data-animate="fade-up" data-delay="200">
+                    <span class="line">Tingkatkan</span>
+                    <span class="line gradient-text">Performamu</span>
+                    <span class="line">Bersama AI Coach</span>
+                </h1>
+                
+                <p class="hero__subtitle" data-animate="fade-up" data-delay="400">
+                    Platform pelatihan digital all-in-one untuk Futsal, Fitness & Running. 
+                    Dapatkan program personal, tracking real-time, dan motivasi tanpa batas.
+                </p>
+                
+                <div class="hero__cta" data-animate="fade-up" data-delay="600">
+                    <button class="btn btn--primary btn--xl btn--glow ripple" id="startTraining">
+                        Mulai Latihan Gratis
+                        <span class="btn-icon">→</span>
+                    </button>
+                    <button class="btn btn--outline btn--xl" id="watchDemo">
+                        <span class="play-icon">▶</span>
+                        Tonton Demo
+                    </button>
+                </div>
+                
+                <div class="hero__daily-card glass" data-animate="scale-in" data-delay="800">
+                    <div class="daily-header">
+                        <span class="daily-label">LATIHAN HARI INI</span>
+                        <span class="daily-date" id="currentDate"></span>
+                    </div>
+                    
+                    <div class="daily-content">
+                        <div class="sport-icon futsal">⚽</div>
+                        <div class="daily-exercise">
+                            <h4>Dribbling Agility Drill</h4>
+                            <div class="daily-meta">
+                                <span><span class="meta-icon">⏱️</span> 20 menit</span>
+                                <span><span class="meta-icon">🔥</span> 150 kalori</span>
+                                <span><span class="meta-icon">📊</span> Level: Intermediate</span>
+                            </div>
+                        </div>
+                        <button class="btn btn--small btn--primary">Mulai</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero__stats-panel glass" data-animate="slide-left" data-delay="1000">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalWorkouts">1,247</span>
+                    <span class="stat-label">Total Latihan</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value" id="userLevel">Diamond</span>
+                    <span class="stat-label">Level Saat Ini</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value" id="weeklyProgress">78%</span>
+                    <span class="stat-label">Progress Mingguan</span>
+                </div>
+            </div>
+            
+            <div class="hero__quote glass" id="motivationQuote" data-animate="fade-up" data-delay="1200">
+                <span class="quote-icon">"</span>
+                <p class="quote-text" id="quoteText">The only bad workout is the one that didn't happen.</p>
+                <span class="quote-author" id="quoteAuthor">- Unknown</span>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator" id="scrollIndicator">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Category Section -->
+    <section class="category-section" id="categories">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Pilih <span class="gradient-text">Cabang Olahragamu</span></h2>
+                <p class="section-subtitle">Fokus latihan sesuai passion dan tujuanmu. Dapatkan program spesifik dari pelatih profesional.</p>
+            </div>
+            
+            <div class="category-grid">
+                <div class="category-card" data-sport="futsal">
+                    <img src="https://images.unsplash.com/photo-1629904853893-c2c8981a1dc5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Futsal" class="category-card__image">
+                    <div class="category-card__overlay">
+                        <h3 class="category-card__title">FUTSAL</h3>
+                        <p class="category-card__desc">Teknik dribbling, passing, shooting, dan strategi permainan</p>
+                        <button class="btn btn--primary btn--small category-card__btn">Mulai Latihan</button>
+                    </div>
+                    <span class="category-tooltip">5 Kategori</span>
+                </div>
+                
+                <div class="category-card" data-sport="fitness">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fitness" class="category-card__image">
+                    <div class="category-card__overlay">
+                        <h3 class="category-card__title">FITNESS</h3>
+                        <p class="category-card__desc">Workout lengkap, panduan postur, dan tracking kalori</p>
+                        <button class="btn btn--primary btn--small category-card__btn">Mulai Latihan</button>
+                    </div>
+                    <span class="category-tooltip">5 Program</span>
+                </div>
+                
+                <div class="category-card" data-sport="running">
+                    <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Running" class="category-card__image">
+                    <div class="category-card__overlay">
+                        <h3 class="category-card__title">RUNNING</h3>
+                        <p class="category-card__desc">Teknik lari, atur napas, dan program peningkatan stamina</p>
+                        <button class="btn btn--primary btn--small category-card__btn">Mulai Latihan</button>
+                    </div>
+                    <span class="category-tooltip">5 Level</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="sport-section">
+        <div class="container">
+            <div class="search-container reveal">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchTutorial" placeholder="Cari teknik latihan, tutorial, atau program...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Challenge -->
+    <section class="sport-section">
+        <div class="container">
+            <div class="challenge-card reveal" id="dailyChallenge">
+                <h3 class="challenge-title">🔥 Daily Challenge</h3>
+                <p class="challenge-desc" id="challengeDesc">Complete 50 jumping jacks in 2 minutes</p>
+                <div class="challenge-meta">
+                    <span>⚡ 100 XP</span>
+                    <span>🏆 Rare Badge</span>
+                    <span>⏱️ 2 min</span>
+                </div>
+                <button class="btn btn--primary" id="acceptChallenge">Accept Challenge</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUTSAL SECTION WITH 5 TABS -->
+    <section class="sport-section" id="futsal">
+        <div class="container">
+            <div class="sport-header reveal">
+                <div class="sport-icon-large futsal">⚽</div>
+                <h2 class="sport-title">Futsal Training Center</h2>
+            </div>
+            
+            <!-- Tab Buttons - Futsal -->
+            <div class="tab-buttons" id="futsalTabs">
+                <button class="tab-button futsal active" data-tab="futsal-teknik">Teknik Dasar</button>
+                <button class="tab-button futsal" data-tab="futsal-program">Program Latihan</button>
+                <button class="tab-button futsal" data-tab="futsal-video">Video Tutorial</button>
+                <button class="tab-button futsal" data-tab="futsal-strategi">Strategi & Taktik</button>
+                <button class="tab-button futsal" data-tab="futsal-artikel">Artikel & Tips</button>
+            </div>
+            
+            <!-- Tab Content - Futsal -->
+            <div class="tab-container">
+                <!-- Tab 1: Teknik Dasar -->
+                <div class="tab-pane active" id="futsal-teknik">
+                    <div class="tutorial-grid">
+                        <div class="tutorial-card futsal reveal" data-technique="passing">
+                            <div class="tutorial-icon">🎯</div>
+                            <h3 class="tutorial-title">Teknik Passing</h3>
+                            <p class="tutorial-desc">Passing pendek, panjang, dan one-two touch dengan akurasi tinggi</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 15 min</span>
+                                <span>📊 Beginner</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card futsal reveal" data-technique="shooting">
+                            <div class="tutorial-icon">⚡</div>
+                            <h3 class="tutorial-title">Power Shooting</h3>
+                            <p class="tutorial-desc">Teknik shooting akurat dengan power maksimal dari berbagai posisi</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 20 min</span>
+                                <span>📊 Intermediate</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card futsal reveal" data-technique="dribbling">
+                            <div class="tutorial-icon">🌀</div>
+                            <h3 class="tutorial-title">Dribbling Elite</h3>
+                            <p class="tutorial-desc">Kontrol bola, perubahan arah, dan feint untuk melewati lawan</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 25 min</span>
+                                <span>📊 Advanced</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card futsal reveal" data-technique="control">
+                            <div class="tutorial-icon">🦶</div>
+                            <h3 class="tutorial-title">Ball Control</h3>
+                            <p class="tutorial-desc">First touch, trapping, dan kontrol bola dalam ruang sempit</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 15 min</span>
+                                <span>📊 Beginner</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card futsal reveal" data-technique="heading">
+                            <div class="tutorial-icon">🤾</div>
+                            <h3 class="tutorial-title">Heading & Volley</h3>
+                            <p class="tutorial-desc">Teknik menyundul dan volley untuk situasi bola atas</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 12 min</span>
+                                <span>📊 Intermediate</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Checklist Latihan Futsal -->
+                    <div class="checklist-container reveal">
+                        <div class="checklist-title">
+                            <h3>📋 Latihan Teknik Hari Ini</h3>
+                            <span id="futsalProgressText">0/5 selesai</span>
+                        </div>
+                        <div class="checklist-progress">
+                            <div class="progress-fill" id="futsalProgress" style="width: 0%"></div>
+                        </div>
+                        <div class="checklist-item" data-checked="false" data-sport="futsal">
+                            <div class="checklist-checkbox">✓</div>
+                            <span class="checklist-text">Passing drill with wall - 50x (kaki kanan & kiri)</span>
+                        </div>
+                        <div class="checklist-item" data-checked="false" data-sport="futsal">
+                            <div class="checklist-checkbox">✓</div>
+                            <span class="checklist-text">Shooting accuracy - 20 attempts ke target</span>
+                        </div>
+                        <div class="checklist-item" data-checked="false" data-sport="futsal">
+                            <div class="checklist-checkbox">✓</div>
+                            <span class="checklist-text">Cone dribbling zigzag - 10 putaran</span>
+                        </div>
+                        <div class="checklist-item" data-checked="false" data-sport="futsal">
+                            <div class="checklist-checkbox">✓</div>
+                            <span class="checklist-text">First touch control - 50 bola umpan</span>
+                        </div>
+                        <div class="checklist-item" data-checked="false" data-sport="futsal">
+                            <div class="checklist-checkbox">✓</div>
+                            <span class="checklist-text">Match simulation - 20 menit game kecil</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 2: Program Latihan -->
+                <div class="tab-pane" id="futsal-program">
+                    <div class="program-grid">
+                        <div class="program-card reveal">
+                            <span class="program-badge beginner">PEMULA</span>
+                            <h3 class="program-title">Fundamental Futsal</h3>
+                            <p>Program 4 minggu untuk menguasai dasar-dasar futsal</p>
+                            <div class="program-stats">
+                                <span>⏱️ 12 sesi</span>
+                                <span>📅 4 minggu</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Progress</span>
+                                    <span>45%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn--primary" style="width: 100%;">Lanjutkan Program</button>
+                        </div>
+                        
+                        <div class="program-card reveal">
+                            <span class="program-badge intermediate">MENENGAH</span>
+                            <h3 class="program-title">Futsal Agility Master</h3>
+                            <p>Tingkatkan kecepatan dan kelincahan di lapangan</p>
+                            <div class="program-stats">
+                                <span>⏱️ 16 sesi</span>
+                                <span>📅 4 minggu</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Progress</span>
+                                    <span>20%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 20%"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn--primary" style="width: 100%;">Lanjutkan Program</button>
+                        </div>
+                        
+                        <div class="program-card reveal">
+                            <span class="program-badge advanced">LANJUTAN</span>
+                            <h3 class="program-title">Elite Playmaker</h3>
+                            <p>Program khusus untuk playmaker dan kreator serangan</p>
+                            <div class="program-stats">
+                                <span>⏱️ 20 sesi</span>
+                                <span>📅 5 minggu</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-label">
+                                    <span>Progress</span>
+                                    <span>0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn--outline" style="width: 100%;">Mulai Program</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 3: Video Tutorial -->
+                <div class="tab-pane" id="futsal-video">
+                    <div class="video-grid">
+                        <div class="video-card reveal">
+                            <div class="video-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1577223625816-7546f13df25d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Video Tutorial">
+                                <div class="video-play">▶</div>
+                            </div>
+                            <div class="video-info">
+                                <h4 class="video-title">Teknik Passing Modern</h4>
+                                <div class="video-meta">
+                                    <span>⏱️ 12:30</span>
+                                    <span>👁️ 2.5k views</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-card reveal">
+                            <div class="video-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Video Tutorial">
+                                <div class="video-play">▶</div>
+                            </div>
+                            <div class="video-info">
+                                <h4 class="video-title">Shooting Power & Akurasi</h4>
+                                <div class="video-meta">
+                                    <span>⏱️ 15:45</span>
+                                    <span>👁️ 3.8k views</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-card reveal">
+                            <div class="video-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Video Tutorial">
+                                <div class="video-play">▶</div>
+                            </div>
+                            <div class="video-info">
+                                <h4 class="video-title">Dribbling Ala Pro Player</h4>
+                                <div class="video-meta">
+                                    <span>⏱️ 18:20</span>
+                                    <span>👁️ 5.1k views</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-card reveal">
+                            <div class="video-thumbnail">
+                                <img src="./download (3).jpeg" alt="Video Tutorial">
+                                <div class="video-play">▶</div>
+                            </div>
+                            <div class="video-info">
+                                <h4 class="video-title">Latihan Fisik Futsal</h4>
+                                <div class="video-meta">
+                                    <span>⏱️ 22:10</span>
+                                    <span>👁️ 1.9k views</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 4: Strategi & Taktik -->
+                <div class="tab-pane" id="futsal-strategi">
+                    <div class="strategy-grid">
+                        <div class="strategy-card reveal">
+                            <div class="strategy-icon">⚽</div>
+                            <h3>Formasi 2-2-1</h3>
+                            <div class="strategy-diagram">🔵🔵<br>⬆️<br>🔵🔵🔵</div>
+                            <p>Formasi klasik dengan keseimbangan defense dan offense</p>
+                        </div>
+                        
+                        <div class="strategy-card reveal">
+                            <div class="strategy-icon">🛡️</div>
+                            <h3>Pressing & Bertahan</h3>
+                            <div class="strategy-diagram">🛡️🛡️<br>⬆️⬆️<br>🔵🔵</div>
+                            <p>Teknik pressing tinggi dan rotasi pemain bertahan</p>
+                        </div>
+                        
+                        <div class="strategy-card reveal">
+                            <div class="strategy-icon">⚡</div>
+                            <h3>Serangan Balik</h3>
+                            <div class="strategy-diagram">🔵→🔵→⚽</div>
+                            <p>Transisi cepat dari bertahan ke menyerang</p>
+                        </div>
+                        
+                        <div class="strategy-card reveal">
+                            <div class="strategy-icon">🎯</div>
+                            <h3>Set Piece</h3>
+                            <div class="strategy-diagram">⚽<br>🔵🔵🔵<br>🔵🔵</div>
+                            <p>Strategi tendangan sudut dan tendangan bebas</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 5: Artikel & Tips -->
+                <div class="tab-pane" id="futsal-artikel">
+                    <div class="article-grid">
+                        <div class="article-card reveal">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Artikel">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-category">Tips</div>
+                                <h4 class="article-title">5 Kesalahan Umum Pemain Futsal Pemula</h4>
+                                <p class="article-excerpt">Hindari kesalahan fatal yang sering dilakukan pemain baru...</p>
+                                <button class="btn btn--small btn--outline">Baca Artikel</button>
+                            </div>
+                        </div>
+                        
+                        <div class="article-card reveal">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Artikel">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-category">Nutrisi</div>
+                                <h4 class="article-title">Makanan untuk Performa Maksimal</h4>
+                                <p class="article-excerpt">Panduan nutrisi sebelum dan sesudah latihan futsal...</p>
+                                <button class="btn btn--small btn--outline">Baca Artikel</button>
+                            </div>
+                        </div>
+                        
+                        <div class="article-card reveal">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Artikel">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-category">Kebugaran</div>
+                                <h4 class="article-title">Latihan Fisik Spesifik Futsal</h4>
+                                <p class="article-excerpt">Program conditioning untuk meningkatkan stamina di lapangan...</p>
+                                <button class="btn btn--small btn--outline">Baca Artikel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FITNESS SECTION WITH 5 TABS -->
+    <section class="sport-section" id="fitness">
+        <div class="container">
+            <div class="sport-header reveal">
+                <div class="sport-icon-large fitness">💪</div>
+                <h2 class="sport-title">Fitness & Workout</h2>
+            </div>
+            
+            <!-- Tab Buttons - Fitness -->
+            <div class="tab-buttons" id="fitnessTabs">
+                <button class="tab-button fitness active" data-tab="fitness-workout">Workout</button>
+                <button class="tab-button fitness" data-tab="fitness-program">Program</button>
+                <button class="tab-button fitness" data-tab="fitness-tools">Tools</button>
+                <button class="tab-button fitness" data-tab="fitness-video">Video Guide</button>
+                <button class="tab-button fitness" data-tab="fitness-nutrisi">Nutrisi</button>
+            </div>
+            
+            <!-- Tab Content - Fitness -->
+            <div class="tab-container">
+                <!-- Tab 1: Workout -->
+                <div class="tab-pane active" id="fitness-workout">
+                    <div class="tutorial-grid">
+                        <div class="tutorial-card fitness reveal">
+                            <div class="tutorial-icon">⬆️</div>
+                            <h3 class="tutorial-title">Push Up Pro</h3>
+                            <p class="tutorial-desc">Variasi push up untuk dada, bahu, dan trisep</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 10 min</span>
+                                <span>🔥 80 kcal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card fitness reveal">
+                            <div class="tutorial-icon">🧘</div>
+                            <h3 class="tutorial-title">Plank Challenge</h3>
+                            <p class="tutorial-desc">Core strength dan stabilitas tubuh</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 8 min</span>
+                                <span>🔥 60 kcal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card fitness reveal">
+                            <div class="tutorial-icon">🦵</div>
+                            <h3 class="tutorial-title">Squat Technique</h3>
+                            <p class="tutorial-desc">Postur benar untuk squat maksimal</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 15 min</span>
+                                <span>🔥 120 kcal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card fitness reveal">
+                            <div class="tutorial-icon">🏋️</div>
+                            <h3 class="tutorial-title">Pull Up Mastery</h3>
+                            <p class="tutorial-desc">Teknik pull up untuk punggung dan lengan</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 12 min</span>
+                                <span>🔥 100 kcal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card fitness reveal">
+                            <div class="tutorial-icon">🦵</div>
+                            <h3 class="tutorial-title">Lunges & Leg Day</h3>
+                            <p class="tutorial-desc">Latihan lengkap untuk kaki dan glutes</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 18 min</span>
+                                <span>🔥 150 kcal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 2: Program -->
+                <div class="tab-pane" id="fitness-program">
+                    <div class="program-grid">
+                        <div class="program-card reveal">
+                            <span class="program-badge beginner">BEGINNER</span>
+                            <h3 class="program-title">Full Body Beginner</h3>
+                            <p>Program 30 hari untuk pemula membangun kebiasaan</p>
+                            <div class="program-stats">
+                                <span>⏱️ 20-30 min/hari</span>
+                                <span>📅 30 hari</span>
+                            </div>
+                            <button class="btn btn--primary" style="width: 100%;">Mulai Program</button>
+                        </div>
+                        
+                        <div class="program-card reveal">
+                            <span class="program-badge intermediate">INTERMEDIATE</span>
+                            <h3 class="program-title">Strength Building</h3>
+                            <p>Fokus pada peningkatan kekuatan otot</p>
+                            <div class="program-stats">
+                                <span>⏱️ 45 min/hari</span>
+                                <span>📅 8 minggu</span>
+                            </div>
+                            <button class="btn btn--primary" style="width: 100%;">Mulai Program</button>
+                        </div>
+                        
+                        <div class="program-card reveal">
+                            <span class="program-badge advanced">ADVANCED</span>
+                            <h3 class="program-title">HIIT & Fat Burn</h3>
+                            <p>High intensity interval training maksimal</p>
+                            <div class="program-stats">
+                                <span>⏱️ 25 min/hari</span>
+                                <span>📅 4 minggu</span>
+                            </div>
+                            <button class="btn btn--primary" style="width: 100%;">Mulai Program</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 3: Tools -->
+                <div class="tab-pane" id="fitness-tools">
+                    <!-- Timer -->
+                    <div class="timer-container reveal">
+                        <h3 style="margin-bottom: 20px;">⏱️ Workout Timer</h3>
+                        <div class="timer-display" id="timerDisplay">00:00</div>
+                        <div class="timer-controls">
+                            <button class="btn btn--primary" id="timerStart">Mulai</button>
+                            <button class="btn btn--outline" id="timerPause">Jeda</button>
+                            <button class="btn btn--outline" id="timerReset">Reset</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Kalkulator Kalori -->
+                    <div class="calculator-container reveal">
+                        <h3 style="margin-bottom: 20px;">🔥 Kalkulator Kalori</h3>
+                        <input type="number" class="calculator-input" id="workoutMinutes" placeholder="Durasi latihan (menit)" min="1" max="180">
+                        <select class="calculator-input" id="workoutType">
+                            <option value="8">Push Up / Plank (8 kcal/min)</option>
+                            <option value="10">Squat / Lunges (10 kcal/min)</option>
+                            <option value="12">HIIT (12 kcal/min)</option>
+                            <option value="7">Stretching (7 kcal/min)</option>
+                        </select>
+                        <button class="btn btn--primary" id="calculateCalories" style="width: 100%;">Hitung Kalori</button>
+                        <div class="calculator-result" id="calorieResult">0 kcal</div>
+                    </div>
+                </div>
+                
+                <!-- Tab 4: Video Guide -->
+                <div class="tab-pane" id="fitness-video">
+                    <div class="video-grid">
+                        <div class="video-card reveal">
+                            <div class="video-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Video">
+                                <div class="video-play">▶</div>
+                            </div>
+                            <div class="video-info">
+                                <h4 class="video-title">Full Body Workout 20min</h4>
+                                <div class="video-meta">
+                                    <span>⏱️ 20:15</span>
+                                    <span>👁️ 10k views</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-card reveal">
+                            <div class="video-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Video">
+                                <div class="video-play">▶</div>
+                            </div>
+                            <div class="video-info">
+                                <h4 class="video-title">Push Up Progression</h4>
+                                <div class="video-meta">
+                                    <span>⏱️ 12:30</span>
+                                    <span>👁️ 6.5k views</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="video-card reveal">
+                            <div class="video-thumbnail">
+                                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Video">
+                                <div class="video-play">▶</div>
+                            </div>
+                            <div class="video-info">
+                                <h4 class="video-title">Core Strength Routine</h4>
+                                <div class="video-meta">
+                                    <span>⏱️ 15:45</span>
+                                    <span>👁️ 8.2k views</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 5: Nutrisi -->
+                <div class="tab-pane" id="fitness-nutrisi">
+                    <div class="article-grid">
+                        <div class="article-card reveal">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nutrisi">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-category">Makanan</div>
+                                <h4 class="article-title">Protein untuk Massa Otot</h4>
+                                <p class="article-excerpt">Sumber protein terbaik dan waktu konsumsi ideal...</p>
+                                <button class="btn btn--small btn--outline">Baca</button>
+                            </div>
+                        </div>
+                        
+                        <div class="article-card reveal">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Suplemen">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-category">Suplemen</div>
+                                <h4 class="article-title">Panduan Suplemen Fitness</h4>
+                                <p class="article-excerpt">Whey, creatine, BCAA - mana yang kamu butuhkan?</p>
+                                <button class="btn btn--small btn--outline">Baca</button>
+                            </div>
+                        </div>
+                        
+                        <div class="article-card reveal">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Diet">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-category">Diet</div>
+                                <h4 class="article-title">Meal Prep untuk Atlet</h4>
+                                <p class="article-excerpt">Cara menyiapkan makanan sehat seminggu...</p>
+                                <button class="btn btn--small btn--outline">Baca</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RUNNING SECTION WITH 5 TABS -->
+    <section class="sport-section" id="running">
+        <div class="container">
+            <div class="sport-header reveal">
+                <div class="sport-icon-large running">🏃</div>
+                <h2 class="sport-title">Running Performance</h2>
+            </div>
+            
+            <!-- Tab Buttons - Running -->
+            <div class="tab-buttons" id="runningTabs">
+                <button class="tab-button running active" data-tab="running-teknik">Teknik Lari</button>
+                <button class="tab-button running" data-tab="running-program">Program</button>
+                <button class="tab-button running" data-tab="running-tracking">Tracking</button>
+                <button class="tab-button running" data-tab="running-jadwal">Jadwal</button>
+                <button class="tab-button running" data-tab="running-tips">Tips & Cedera</button>
+            </div>
+            
+            <!-- Tab Content - Running -->
+            <div class="tab-container">
+                <!-- Tab 1: Teknik Lari -->
+                <div class="tab-pane active" id="running-teknik">
+                    <div class="tutorial-grid">
+                        <div class="tutorial-card running reveal">
+                            <div class="tutorial-icon">🎯</div>
+                            <h3 class="tutorial-title">Teknik Lari Dasar</h3>
+                            <p class="tutorial-desc">Postur tubuh, foot strike, dan arm swing yang benar</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 15 min</span>
+                                <span>📊 Beginner</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card running reveal">
+                            <div class="tutorial-icon">🌬️</div>
+                            <h3 class="tutorial-title">Pernapasan</h3>
+                            <p class="tutorial-desc">Teknik pernapasan untuk stamina dan efisiensi</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 10 min</span>
+                                <span>📊 All Levels</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card running reveal">
+                            <div class="tutorial-icon">⚡</div>
+                            <h3 class="tutorial-title">Interval Sprint</h3>
+                            <p class="tutorial-desc">Latihan kecepatan dengan interval</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 25 min</span>
+                                <span>🔥 250 kcal</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card running reveal">
+                            <div class="tutorial-icon">⛰️</div>
+                            <h3 class="tutorial-title">Hill Running</h3>
+                            <p class="tutorial-desc">Teknik lari tanjakan dan turunan</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 20 min</span>
+                                <span>📊 Advanced</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tutorial-card running reveal">
+                            <div class="tutorial-icon">🏁</div>
+                            <h3 class="tutorial-title">Tempo Run</h3>
+                            <p class="tutorial-desc">Lari dengan pace stabil untuk endurance</p>
+                            <div class="tutorial-meta">
+                                <span>⏱️ 30 min</span>
+                                <span>🔥 300 kcal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 2: Program -->
+                <div class="tab-pane" id="running-program">
+                    <div class="program-grid">
+                        <div class="program-card reveal">
+                            <span class="program-badge beginner">PEMULA</span>
+                            <h3 class="program-title">Couch to 5K</h3>
+                            <p>Program 8 minggu dari nol hingga bisa lari 5km</p>
+                            <div class="program-stats">
+                                <span>⏱️ 3x/minggu</span>
+                                <span>📅 8 minggu</span>
+                            </div>
+                            <button class="btn btn--primary" style="width: 100%;">Mulai Program</button>
+                        </div>
+                        
+                        <div class="program-card reveal">
+                            <span class="program-badge intermediate">MENENGAH</span>
+                            <h3 class="program-title">10K Challenge</h3>
+                            <p>Tingkatkan jarak dari 5K ke 10K</p>
+                            <div class="program-stats">
+                                <span>⏱️ 4x/minggu</span>
+                                <span>📅 6 minggu</span>
+                            </div>
+                            <button class="btn btn--primary" style="width: 100%;">Mulai Program</button>
+                        </div>
+                        
+                        <div class="program-card reveal">
+                            <span class="program-badge advanced">LANJUTAN</span>
+                            <h3 class="program-title">Half Marathon Prep</h3>
+                            <p>Persiapan lari 21K dalam 12 minggu</p>
+                            <div class="program-stats">
+                                <span>⏱️ 5x/minggu</span>
+                                <span>📅 12 minggu</span>
+                            </div>
+                            <button class="btn btn--primary" style="width: 100%;">Mulai Program</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 3: Tracking -->
+                <div class="tab-pane" id="running-tracking">
+                    <!-- Target Jarak -->
+                    <div class="calculator-container reveal">
+                        <h3 style="margin-bottom: 20px;">🎯 Target Jarak Mingguan</h3>
+                        <input type="number" class="calculator-input" id="targetDistance" placeholder="Target jarak (km)" min="1" max="100" value="10">
+                        <input type="number" class="calculator-input" id="currentDistance" placeholder="Jarak sudah ditempuh (km)" min="0" value="6.5">
+                        <button class="btn btn--primary" id="updateTarget" style="width: 100%;">Update Progress</button>
+                    </div>
+                    
+                    <!-- Grafik Progress -->
+                    <div class="graph-container reveal">
+                        <h3 style="margin-bottom: 20px;">📊 Progress Mingguan</h3>
+                        <div class="graph-bars" id="runningGraph">
+                            <div class="graph-bar" style="height: 60%" data-day="Sen">
+                                <span class="graph-bar-value">6km</span>
+                                <span class="graph-bar-label">Sen</span>
+                            </div>
+                            <div class="graph-bar" style="height: 45%" data-day="Sel">
+                                <span class="graph-bar-value">4.5km</span>
+                                <span class="graph-bar-label">Sel</span>
+                            </div>
+                            <div class="graph-bar" style="height: 80%" data-day="Rab">
+                                <span class="graph-bar-value">8km</span>
+                                <span class="graph-bar-label">Rab</span>
+                            </div>
+                            <div class="graph-bar" style="height: 30%" data-day="Kam">
+                                <span class="graph-bar-value">3km</span>
+                                <span class="graph-bar-label">Kam</span>
+                            </div>
+                            <div class="graph-bar" style="height: 70%" data-day="Jum">
+                                <span class="graph-bar-value">7km</span>
+                                <span class="graph-bar-label">Jum</span>
+                            </div>
+                            <div class="graph-bar" style="height: 90%" data-day="Sab">
+                                <span class="graph-bar-value">9km</span>
+                                <span class="graph-bar-label">Sab</span>
+                            </div>
+                            <div class="graph-bar" style="height: 50%" data-day="Min">
+                                <span class="graph-bar-value">5km</span>
+                                <span class="graph-bar-label">Min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 4: Jadwal -->
+                <div class="tab-pane" id="running-jadwal">
+                    <div class="program-grid">
+                        <div class="program-card reveal">
+                            <h3 class="program-title">Senin - Easy Run</h3>
+                            <p>Lari santai 3km dengan pace nyaman</p>
+                            <div class="program-stats">
+                                <span>⏱️ 20-25 min</span>
+                                <span>📊 Recovery</span>
+                            </div>
+                            <button class="btn btn--small btn--outline">Atur Pengingat</button>
+                        </div>
+                        
+                        <div class="program-card reveal">
+                            <h3 class="program-title">Rabu - Interval</h3>
+                            <p>5x400m sprint dengan istirahat 2 menit</p>
+                            <div class="program-stats">
+                                <span>⏱️ 30 min</span>
+                                <span>⚡ Speed</span>
+                            </div>
+                            <button class="btn btn--small btn--outline">Atur Pengingat</button>
+                        </div>
+                        
+                        <div class="program-card reveal">
+                            <h3 class="program-title">Jumat - Long Run</h3>
+                            <p>Lari jarak jauh 8km dengan pace stabil</p>
+                            <div class="program-stats">
+                                <span>⏱️ 50-60 min</span>
+                                <span>📈 Endurance</span>
+                            </div>
+                            <button class="btn btn--small btn--outline">Atur Pengingat</button>
+                        </div>
+                        
+                        <div class="program-card reveal">
+                            <h3 class="program-title">Minggu - Recovery</h3>
+                            <p>Jogging ringan 2km + stretching</p>
+                            <div class="program-stats">
+                                <span>⏱️ 20 min</span>
+                                <span>🧘 Recovery</span>
+                            </div>
+                            <button class="btn btn--small btn--outline">Atur Pengingat</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Countdown Timer -->
+                    <div class="timer-container reveal">
+                        <h3 style="margin-bottom: 20px;">⏱️ Running Countdown</h3>
+                        <div class="timer-display" id="runningTimer">05:00</div>
+                        <div class="timer-controls">
+                            <button class="btn btn--primary" id="runningStart">Mulai Lari</button>
+                            <button class="btn btn--outline" id="runningReset">Reset</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 5: Tips & Cedera -->
+                <div class="tab-pane" id="running-tips">
+                    <div class="article-grid">
+                        <div class="article-card reveal">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tips">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-category">Pencegahan</div>
+                                <h4 class="article-title">Cegah Cedera Lari</h4>
+                                <p class="article-excerpt">5 stretching wajib sebelum dan sesudah lari...</p>
+                                <button class="btn btn--small btn--outline">Baca</button>
+                            </div>
+                        </div>
+                        
+                        <div class="article-card reveal">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Peralatan">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-category">Peralatan</div>
+                                <h4 class="article-title">Memilih Sepatu Lari</h4>
+                                <p class="article-excerpt">Panduan memilih sepatu sesuai bentuk kaki dan gaya lari...</p>
+                                <button class="btn btn--small btn--outline">Baca</button>
+                            </div>
+                        </div>
+                        
+                        <div class="article-card reveal">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Motivasi">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-category">Mental</div>
+                                <h4 class="article-title">Mental Runner</h4>
+                                <p class="article-excerpt">Tips menjaga motivasi dan mengatasi mental block...</p>
+                                <button class="btn btn--small btn--outline">Baca</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard & Achievements -->
+    <section class="sport-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">🏆 <span class="gradient-text">Komunitas</span> & Prestasi</h2>
+                <p class="section-subtitle">Bersaing secara sehat dan raih badge keren!</p>
+            </div>
+            
+            <div class="category-grid">
+                <!-- Leaderboard -->
+                <div class="leaderboard-container reveal">
+                    <h3 style="margin-bottom: 24px;">📊 Leaderboard Minggu Ini</h3>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank gold">1</div>
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">Alex Futsal</div>
+                            <div class="leaderboard-points">2,450 XP</div>
+                        </div>
+                        <span>⚽</span>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank silver">2</div>
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">FitnesGurl</div>
+                            <div class="leaderboard-points">2,120 XP</div>
+                        </div>
+                        <span>💪</span>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank bronze">3</div>
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">RunnerPro</div>
+                            <div class="leaderboard-points">1,980 XP</div>
+                        </div>
+                        <span>🏃</span>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">4</div>
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">FutsalKing</div>
+                            <div class="leaderboard-points">1,750 XP</div>
+                        </div>
+                        <span>⚽</span>
+                    </div>
+                    <div class="leaderboard-item">
+                        <div class="leaderboard-rank">5</div>
+                        <div class="leaderboard-info">
+                            <div class="leaderboard-name">IronBody</div>
+                            <div class="leaderboard-points">1,620 XP</div>
+                        </div>
+                        <span>💪</span>
+                    </div>
+                </div>
+                
+                <!-- Achievements -->
+                <div class="achievements-grid" style="grid-template-columns: repeat(2,1fr);">
+                    <div class="achievement-card reveal">
+                        <div class="achievement-icon">🏅</div>
+                        <div class="achievement-title">First Workout</div>
+                        <div class="achievement-desc">Selesaikan 1 latihan</div>
+                    </div>
+                    <div class="achievement-card reveal">
+                        <div class="achievement-icon">⚡</div>
+                        <div class="achievement-title">Consistency</div>
+                        <div class="achievement-desc">7 hari berturut-turut</div>
+                    </div>
+                    <div class="achievement-card reveal locked">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-title">Streak Master</div>
+                        <div class="achievement-desc">30 hari aktif</div>
+                    </div>
+                    <div class="achievement-card reveal locked">
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-title">Champion</div>
+                        <div class="achievement-desc">Top 1 leaderboard</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accordion FAQ -->
+    <section class="sport-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">❓ <span class="gradient-text">FAQ</span> & Tips</h2>
+                <p class="section-subtitle">Pertanyaan umum seputar latihan</p>
+            </div>
+            
+            <div class="accordion-item reveal">
+                <div class="accordion-header">
+                    <span>Bagaimana cara memulai latihan yang benar?</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Mulailah dengan pemanasan 5-10 menit, lalu ikuti program sesuai levelmu. Jangan lupa cooling down setelah latihan untuk mencegah cedera.</p>
+                </div>
+            </div>
+            
+            <div class="accordion-item reveal">
+                <div class="accordion-header">
+                    <span>Berapa kali ideal latihan per minggu?</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Untuk pemula: 3-4 kali seminggu. Intermediate: 4-5 kali. Advanced: 5-6 kali dengan variasi intensitas.</p>
+                </div>
+            </div>
+            
+            <div class="accordion-item reveal">
+                <div class="accordion-header">
+                    <span>Apakah program ini cocok untuk semua umur?</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Ya, kami menyediakan program dari level pemula hingga lanjutan. Selalu sesuaikan dengan kondisi fisikmu.</p>
+                </div>
+            </div>
+            
+            <div class="accordion-item reveal">
+                <div class="accordion-header">
+                    <span>Bagaimana cara tracking progress?</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Gunakan fitur checklist di setiap sesi latihan, progress akan otomatis tersimpan dan terlihat di dashboard.</p>
+                </div>
+            </div>
+            
+            <div class="accordion-item reveal">
+                <div class="accordion-header">
+                    <span>Apakah ada fitur gratis?</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Ya, semua fitur dasar dan program pemula dapat diakses gratis. Untuk program lanjutan dan fitur premium, tersedia opsi berlangganan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Video -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Video Tutorial</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-video" id="modalVideo">
+                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allowfullscreen style="border-radius: 16px;"></iframe>
+            </div>
+            <p id="modalDescription">Video tutorial lengkap untuk teknik ini. Pelajari gerakan dengan detail dan praktikkan secara rutin.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <span class="footer-logo gradient-text">ATHLEO</span>
+                    <p class="footer-desc">Futuristic smart sports training platform untuk atlet modern. Latihan lebih cerdas, raih prestasi maksimal.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">▶</a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Olahraga</h4>
+                    <ul>
+                        <li><a href="#futsal">Futsal</a></li>
+                        <li><a href="#fitness">Fitness</a></li>
+                        <li><a href="#running">Running</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Perusahaan</h4>
+                    <ul>
+                        <li><a href="#">Tentang</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Bantuan</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Kontak</a></li>
+                        <li><a href="#">Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 ATHLEO. Semua hak dilindungi. Platform latihan digital premium.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== JAVASCRIPT INTERAKTIF ==========
+        
+        // DOM Elements
+        const navbar = document.getElementById('navbar');
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        const currentDateSpan = document.getElementById('currentDate');
+        const quoteText = document.getElementById('quoteText');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const startTraining = document.getElementById('startTraining');
+        const watchDemo = document.getElementById('watchDemo');
+        const modal = document.getElementById('videoModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        // Quotes Database
+        const quotes = [
+            { text: "The only bad workout is the one that didn't happen.", author: "Unknown" },
+            { text: "Your body can stand almost anything. It's your mind you have to convince.", author: "Unknown" },
+            { text: "The pain you feel today will be the strength you feel tomorrow.", author: "Unknown" },
+            { text: "Success is what comes after you stop making excuses.", author: "Luis Font" },
+            { text: "Don't stop when you're tired. Stop when you're done.", author: "Unknown" },
+            { text: "Fitness is not about being better than someone else. It's about being better than you used to be.", author: "Unknown" }
+        ];
+        
+        // Daily Challenges
+        const challenges = [
+            { desc: "Complete 50 jumping jacks in 2 minutes", xp: 100, time: "2 min" },
+            { desc: "Run 1km under 5 minutes", xp: 150, time: "5 min" },
+            { desc: "Do 30 pushups without stopping", xp: 120, time: "3 min" },
+            { desc: "Plank hold for 2 minutes", xp: 130, time: "2 min" },
+            { desc: "Dribbling drill with 50 touches", xp: 110, time: "10 min" }
+        ];
+        
+        // ========== INITIALIZATION ==========
+        function init() {
+            // Set current date
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            currentDateSpan.textContent = now.toLocaleDateString('id-ID', options);
+            
+            // Random quote
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            quoteText.textContent = randomQuote.text;
+            quoteAuthor.textContent = `- ${randomQuote.author}`;
+            
+            // Random daily challenge
+            const randomChallenge = challenges[Math.floor(Math.random() * challenges.length)];
+            document.getElementById('challengeDesc').textContent = randomChallenge.desc;
+            
+            // Scroll reveal
+            setupScrollReveal();
+            
+            // Check localStorage theme
+            if (localStorage.getItem('theme') === 'light') {
+                document.body.classList.add('light-mode');
+            }
+            
+            // Setup tabs
+            setupTabs();
+        }
+        
+        // ========== TAB SYSTEM ==========
+        function setupTabs() {
+            // Get all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    const parent = this.closest('.sport-section');
+                    
+                    // Deactivate all tabs in this section
+                    const parentTabs = parent.querySelectorAll('.tab-button');
+                    parentTabs.forEach(btn => btn.classList.remove('active'));
+                    
+                    const parentPanes = parent.querySelectorAll('.tab-pane');
+                    parentPanes.forEach(pane => pane.classList.remove('active'));
+                    
+                    // Activate current tab
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+        
+        // ========== SCROLL REVEAL ==========
+        function setupScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            function checkReveal() {
+                for (let i = 0; i < reveals.length; i++) {
+                    const windowHeight = window.innerHeight;
+                    const revealTop = reveals[i].getBoundingClientRect().top;
+                    const revealPoint = 150;
+                    
+                    if (revealTop < windowHeight - revealPoint) {
+                        reveals[i].classList.add('active');
+                    }
+                }
+            }
+            
+            window.addEventListener('scroll', checkReveal);
+            checkReveal(); // Check on load
+        }
+        
+        // ========== NAVBAR SCROLL EFFECT ==========
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // ========== THEME TOGGLE ==========
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('light-mode');
+            
+            // Save preference
+            if (document.body.classList.contains('light-mode')) {
+                localStorage.setItem('theme', 'light');
+            } else {
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+        
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // ========== SCROLL INDICATOR ==========
+        scrollIndicator.addEventListener('click', function() {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        });
+        
+        // ========== MODAL ==========
+        startTraining.addEventListener('click', function() {
+            modal.classList.add('show');
+        });
+        
+        watchDemo.addEventListener('click', function() {
+            modal.classList.add('show');
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.classList.remove('show');
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+        
+        // ========== TUTORIAL CARDS CLICK ==========
+        document.querySelectorAll('.tutorial-card, .video-card, .article-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('btn')) {
+                    const title = this.querySelector('.tutorial-title, .video-title, .article-title')?.textContent || 'Video Tutorial';
+                    document.getElementById('modalTitle').textContent = title;
+                    modal.classList.add('show');
+                }
+            });
+        });
+        
+        // ========== CHECKLIST SYSTEM ==========
+        const checklistItems = document.querySelectorAll('.checklist-item');
+        const futsalProgress = document.getElementById('futsalProgress');
+        const futsalProgressText = document.getElementById('futsalProgressText');
+        
+        checklistItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const isChecked = this.dataset.checked === 'true';
+                this.dataset.checked = !isChecked;
+                
+                if (!isChecked) {
+                    this.classList.add('completed');
+                } else {
+                    this.classList.remove('completed');
+                }
+                
+                // Update progress
+                updateChecklistProgress();
+                
+                // Show achievement notification
+                if (!isChecked) {
+                    const completedCount = document.querySelectorAll('.checklist-item[data-checked="true"]').length;
+                    if (completedCount === 5) {
+                        alert('🎉 Selamat! Kamu menyelesaikan semua latihan hari ini! +100 XP');
+                        
+                        // Unlock first achievement
+                        const firstAchievement = document.querySelector('.achievement-card');
+                        if (firstAchievement) firstAchievement.classList.remove('locked');
+                    }
+                }
+            });
+        });
+        
+        function updateChecklistProgress() {
+            const total = checklistItems.length;
+            const completed = document.querySelectorAll('.checklist-item[data-checked="true"]').length;
+            const percentage = (completed / total) * 100;
+            
+            if (futsalProgress) {
+                futsalProgress.style.width = percentage + '%';
+            }
+            if (futsalProgressText) {
+                futsalProgressText.textContent = `${completed}/${total} selesai`;
+            }
+            
+            // Update weekly progress in hero
+            const weeklyProgress = document.getElementById('weeklyProgress');
+            if (weeklyProgress) {
+                weeklyProgress.textContent = Math.round(percentage) + '%';
+            }
+        }
+        
+        // ========== TIMER FITNESS ==========
+        let timerInterval;
+        let timerSeconds = 0;
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerStart = document.getElementById('timerStart');
+        const timerPause = document.getElementById('timerPause');
+        const timerReset = document.getElementById('timerReset');
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        if (timerStart) {
+            timerStart.addEventListener('click', function() {
+                if (timerInterval) clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    timerSeconds++;
+                    timerDisplay.textContent = formatTime(timerSeconds);
+                }, 1000);
+            });
+        }
+        
+        if (timerPause) {
+            timerPause.addEventListener('click', function() {
+                clearInterval(timerInterval);
+            });
+        }
+        
+        if (timerReset) {
+            timerReset.addEventListener('click', function() {
+                clearInterval(timerInterval);
+                timerSeconds = 0;
+                timerDisplay.textContent = formatTime(0);
+            });
+        }
+        
+        // ========== KALKULATOR KALORI ==========
+        const calculateBtn = document.getElementById('calculateCalories');
+        const workoutMinutes = document.getElementById('workoutMinutes');
+        const workoutType = document.getElementById('workoutType');
+        const calorieResult = document.getElementById('calorieResult');
+        
+        if (calculateBtn) {
+            calculateBtn.addEventListener('click', function() {
+                const minutes = parseInt(workoutMinutes.value) || 0;
+                const kcalPerMin = parseInt(workoutType.value);
+                const totalCalories = minutes * kcalPerMin;
+                calorieResult.textContent = totalCalories + ' kcal';
+                
+                // Animate result
+                calorieResult.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    calorieResult.style.transform = 'scale(1)';
+                }, 200);
+            });
+        }
+        
+        // ========== RUNNING TIMER ==========
+        let runningInterval;
+        let runningSeconds = 300; // 5 menit default
+        const runningTimer = document.getElementById('runningTimer');
+        const runningStart = document.getElementById('runningStart');
+        const runningReset = document.getElementById('runningReset');
+        
+        if (runningStart) {
+            runningStart.addEventListener('click', function() {
+                if (runningInterval) clearInterval(runningInterval);
+                runningInterval = setInterval(() => {
+                    if (runningSeconds > 0) {
+                        runningSeconds--;
+                        runningTimer.textContent = formatTime(runningSeconds);
+                        
+                        // Notification when timer reaches 0
+                        if (runningSeconds === 0) {
+                            clearInterval(runningInterval);
+                            alert('🎉 Sesi lari selesai! Hebat!');
+                            
+                            // Unlock achievement
+                            const firstAchievement = document.querySelector('.achievement-card');
+                            if (firstAchievement) firstAchievement.classList.remove('locked');
+                        }
+                    }
+                }, 1000);
+            });
+        }
+        
+        if (runningReset) {
+            runningReset.addEventListener('click', function() {
+                clearInterval(runningInterval);
+                runningSeconds = 300;
+                runningTimer.textContent = formatTime(300);
+            });
+        }
+        
+        // ========== SEARCH FILTER ==========
+        const searchInput = document.getElementById('searchTutorial');
+        
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const tutorialCards = document.querySelectorAll('.tutorial-card');
+                
+                tutorialCards.forEach(card => {
+                    const title = card.querySelector('.tutorial-title')?.textContent.toLowerCase() || '';
+                    const desc = card.querySelector('.tutorial-desc')?.textContent.toLowerCase() || '';
+                    
+                    if (title.includes(searchTerm) || desc.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // ========== ACCORDION ==========
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const content = this.nextElementSibling;
+                content.classList.toggle('show');
+                
+                // Change icon
+                const icon = this.querySelector('.accordion-icon');
+                if (content.classList.contains('show')) {
+                    icon.textContent = '▲';
+                } else {
+                    icon.textContent = '▼';
+                }
+            });
+        });
+        
+        // ========== CATEGORY CARD CLICK ==========
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const sport = this.dataset.sport;
+                const section = document.getElementById(sport);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // ========== LEADERBOARD ANIMATION ==========
+        setInterval(() => {
+            const leaderboardItems = document.querySelectorAll('.leaderboard-item');
+            leaderboardItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.transform = 'translateX(8px)';
+                    setTimeout(() => {
+                        item.style.transform = 'translateX(0)';
+                    }, 200);
+                }, index * 100);
+            });
+        }, 5000);
+        
+        // ========== RUNNING GRAPH UPDATE ==========
+        const updateTargetBtn = document.getElementById('updateTarget');
+        if (updateTargetBtn) {
+            updateTargetBtn.addEventListener('click', function() {
+                const target = parseFloat(document.getElementById('targetDistance').value) || 10;
+                const current = parseFloat(document.getElementById('currentDistance').value) || 0;
+                const percentage = (current / target) * 100;
+                
+                alert(`Progress: ${percentage.toFixed(1)}% menuju target!`);
+                
+                // Randomize graph for demo
+                const bars = document.querySelectorAll('.graph-bar');
+                bars.forEach((bar, index) => {
+                    const newHeight = 30 + Math.random() * 60;
+                    bar.style.height = newHeight + '%';
+                    const valueSpan = bar.querySelector('.graph-bar-value');
+                    if (valueSpan) {
+                        valueSpan.textContent = Math.round(newHeight / 10) + 'km';
+                    }
+                });
+            });
+        }
+        
+        // ========== ACCEPT CHALLENGE ==========
+        const acceptChallenge = document.getElementById('acceptChallenge');
+        if (acceptChallenge) {
+            acceptChallenge.addEventListener('click', function() {
+                alert('🔥 Challenge accepted! Selesaikan hari ini untuk 100 XP!');
+                
+                // Unlock achievement
+                const achievementCards = document.querySelectorAll('.achievement-card');
+                if (achievementCards.length > 1) {
+                    achievementCards[1].classList.remove('locked');
+                }
+            });
+        }
+        
+        // ========== MOBILE MENU (SIMPLE) ==========
+        mobileMenuBtn.addEventListener('click', function() {
+            alert('Mobile menu akan muncul di sini (dapat dikembangkan lebih lanjut)');
+        });
+        
+        // ========== INIT ON LOAD ==========
+        init();
+        
+        // ========== UPDATE STATS EVERY 10 SECONDS (DEMO) ==========
+        setInterval(() => {
+            const totalWorkouts = document.getElementById('totalWorkouts');
+            if (totalWorkouts) {
+                const currentTotal = parseInt(totalWorkouts.textContent.replace(',', ''));
+                totalWorkouts.textContent = (currentTotal + 1).toLocaleString();
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
